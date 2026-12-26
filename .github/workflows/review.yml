@@ -16,7 +16,7 @@ jobs:
       - name: Start local model
         run: |
           docker run -d --name reviewer -p 127.0.0.1:11434:11434 ollama/ollama:0.6.8
-          curl -fsS --retry 10 --retry-connrefused http://localhost:11434/
+          curl -fsS --retry 15 --retry-delay 2 --retry-all-errors http://localhost:11434/
           docker exec reviewer ollama pull qwen2.5-coder:3b
       - name: Review the diff without running PR code
         env:
